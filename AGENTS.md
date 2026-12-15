@@ -5,6 +5,8 @@ microSD blackbox), four AM32 ESC channels (AT32F421 + NSG2065Q + 6x DOY180N03T e
 receiver (ESP32-C3 + SX1281). One schematic, one 35.4 mm square 8-layer HDI board, 25.5 mm mounting. It is not a
 stack of modules and has no current rating established by measurement.
 
+Incutec team agents: read `~/Incutec/AGENTS.md` (or `$INCUTEC_WORKSPACE/AGENTS.md`) first.
+
 ## Architecture
 
 - **Power** (`fc_power`, root sheet): the battery pad (U24.1) feeds the 0.2 mOhm shunt Rsense2, which feeds `+BATT`.
