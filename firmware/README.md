@@ -12,7 +12,7 @@ ExpressLRS use upstream targets.
 | File | Content |
 |---|---|
 | [PINOUT.md](PINOUT.md) | GPIO map of the RP2354A, SH-6, motor pads, ELRS and ESC MCU pins, from the netlist |
-| [ISSUES.md](ISSUES.md) | What the board blocks or limits for each firmware, with status |
+| [CONSTRAINTS.md](CONSTRAINTS.md) | What the board asks of each firmware |
 | [am32.md](am32.md) | AM32 target, files, flashing paths |
 | [elrs.md](elrs.md) | ExpressLRS target, flashing paths, ELRS enable |
 | `betaflight/configs/OPENAIO/config.h` | Pin and feature definitions |

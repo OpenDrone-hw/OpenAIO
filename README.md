@@ -64,7 +64,7 @@ Notes: [input range](research/INPUT_RANGE.md), [pin constraints](research/IO-CON
 - RF isolation: a 2.4 GHz receiver next to four switching power stages: ground plane and antenna placement are
   untested.
 - Open board issues: the LED strip stage inverts, the ESC MCUs run from USB without gate drive power, and SBUS on
-  SH-6 shares a net with the ELRS TX: [firmware/ISSUES.md](firmware/ISSUES.md).
+  SH-6 shares a net with the ELRS TX: [issue #51](https://github.com/OpenDrone-hw/OpenAIO/issues/51).
 
 ## In the line
 
