@@ -19,7 +19,7 @@ J46, J47. They are left out below unless they change a net.
 | 5 | 8 | `/Pads/I2C0.SCL` | J23, U26.2, R11 5.1k to +3.3V | I2C0 SCL |
 | 6 | 9 | `UART1_TX` | U22.27 (ESP32-C3 GPIO20, U0RXD), J54 | UART1 TX: CRSF to the onboard ELRS |
 | 7 | 10 | `UART1_RX` | U22.28 (ESP32-C3 GPIO21, U0TXD), U12.6 (SH-6 pin 6), J55 | UART1 RX: CRSF from the onboard ELRS (`SERIALRX_UART`) |
-| 8 | 12 | `/RP2354A/LED_STRIP_L` | Q2 gate (Q2 drain is `LED_STRIP`, R14 2.4k to +5V) | LED_STRIP, WS2812 on PIO1, inverted by Q2 (ISSUES I2) |
+| 8 | 12 | `/RP2354A/LED_STRIP_L` | Q2 gate (Q2 drain is `LED_STRIP`, R14 2.4k to +5V) | LED_STRIP, WS2812 on PIO1, inverted by Q2 (issue #50) |
 | 9 | 13 | `/IMU/GYRO_INT` | U8.4 INT1 | GYRO_1_EXTI |
 | 10 | 14 | `/IMU/SPI1.SCK` | U8.13 | SPI1 SCK |
 | 11 | 15 | `/IMU/SPI1.MOSI` | U8.14 | SPI1 SDO |
@@ -73,7 +73,7 @@ PIO allocation (`config.h`): PIO0 DShot x4; PIO1 PIOUART0 (2 SM) and the LED str
 | ESC4 | U19 | MOTOR4, GPIO22 | `/4C /4B /4A` | 21-23 | 1C 1B 1A |
 
 The symbol pin names number the motors in reverse of the `MOTORn` nets. Betaflight motor order must be set at
-bring-up (ISSUES I7). U24.1 is `/CSA+` (battery plus through the shunt) and U24.2 is `GND`.
+bring-up (CONSTRAINTS.md I7). U24.1 is `/CSA+` (battery plus through the shunt) and U24.2 is `GND`.
 
 ## ELRS receiver: ESP32-C3 (U22) + SX1281 (U21)
 

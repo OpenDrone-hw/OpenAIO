@@ -70,7 +70,7 @@ battery pad U24.1 (+) / U24.2 (-)
 | Radio | U21 | SX1281IMLTRT | C2151551 | with OSC1 52 MHz TCXO (C22434896), crystal X2 CJ17-400001010B20 (C2875272) |
 | RF | FL1, AE2, JP1 | 2450FM07D0034T, 2450AT18A100E, U.FL-R-SMT-1(80) | none, C89334, none | |
 | SH-6 | U12 | SM06B-SRSS-TB(LF)(SN) | C160405 | |
-| Buzzer and LED strip drivers | Q1, Q2 | AP1606 | C2849580 | Q2 inverts the LED strip (firmware/ISSUES.md I2) |
+| Buzzer and LED strip drivers | Q1, Q2 | AP1606 | C2849580 | Q2 inverts the LED strip (issue #50) |
 
 Fields missing in the schematic: LCSC for U22, FL1, JP1, D9, L4, R115; value and LCSC for C90 to C106 (the `+BATT`
 ceramics, 0805 and 1206).

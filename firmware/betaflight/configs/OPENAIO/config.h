@@ -39,10 +39,10 @@
  * pico_flash_mem.ld, the upstream mechanism for a non-default flash size
  * [BF src/platform/PICO/mk/RP2350.mk:506-516; CFG configs/RASP/RASPBERRY_PI_UAVFC/config.mk].
  *
- * Board assumptions this file depends on (see ISSUES.md):
+ * Board assumptions this file depends on (see CONSTRAINTS.md):
  *   - LED strip: the TXU0101 non-inverting translator replaces Q2/R14 (owner decision
- *     c1da3e7). At be152bb the netlist still has the inverting Q2 stage (ISSUES.md I2).
- *   - Forward = the edge with the SH-6 connector, battery pads at the rear (ISSUES.md I8).
+ *     c1da3e7). At be152bb the netlist still has the inverting Q2 stage (issue #50).
+ *   - Forward = the edge with the SH-6 connector, battery pads at the rear (CONSTRAINTS.md I8).
  */
 
 #pragma once
@@ -76,7 +76,7 @@
 // Betaflight's body frame is X forward, Y left, Z up: rMat maps body X/Y/Z onto earth NWU and is
 // the identity for a level craft facing north [BF src/main/flight/imu.c:151-154].
 // Forward = SH-6 edge  -> CW180_DEG.   Forward = battery-pad edge -> CW0_DEG.
-// The board has no forward marking: confirm in the Setup tab at bring-up (ISSUES.md I8).
+// The board has no forward marking: confirm in the Setup tab at bring-up (CONSTRAINTS.md I8).
 #define GYRO_1_ALIGN         CW180_DEG
 
 // ---------------------------------------------------------------------------
@@ -101,7 +101,7 @@
 // [BF src/platform/PICO/dshot_pio_programs.h:107; dshot_pico.c:426-453].
 // [BF src/main/pg/motor.c:46-47,97-98; CFG configs/RASP/RASPBERRY_PI_UAVFC/config.h:51-55]
 // Each MOTORn line has 220R at the ESC and lands on AT32F421 PB4 (AM32 HARDWARE_GROUP_AT_B input).
-// Physical pad positions differ from the AIO_outline symbol's pad names: see PINOUT.md and ISSUES.md I7.
+// Physical pad positions differ from the AIO_outline symbol's pad names: see PINOUT.md and CONSTRAINTS.md I7.
 // ---------------------------------------------------------------------------
 #define MOTOR1_PIN           PA25         // MOTOR1 | U2.37 | LGA 24 | R39 220R -> U13 (ESC1) PB4
 #define MOTOR2_PIN           PA24         // MOTOR2 | U2.36 | LGA 23 | R58 220R -> U15 (ESC2) PB4
@@ -116,7 +116,7 @@
 //              function, selected automatically [BF uart_hw.c:252,259; RP2350.pdf p19].
 // Pin macros: [BF src/main/drivers/serial_pinconfig.c:44,101,104]
 //
-// SBUS NOTE (ISSUES.md I1): the PIO UART rejects SERIAL_PARITY_EVEN
+// SBUS NOTE (CONSTRAINTS.md I1): the PIO UART rejects SERIAL_PARITY_EVEN
 // [BF src/platform/PICO/uart/uart_pio.c:275-277], and SBUS always opens with it
 // [BF src/main/rx/sbus.c:81-82,206-216], so SBUS cannot run on a PIO UART. The SBUS input
 // (net PU0RX, GPIO3) is therefore served by HARDWARE UART0 on its AUX pins GPIO2/3, and the
@@ -218,7 +218,7 @@
 // ---------------------------------------------------------------------------
 // LED strip (WS2812) on PIO1 (see PIO_LEDSTRIP_INDEX above). The driver has no output inversion
 // [BF src/platform/PICO/light_ws2811strip_pico.c:88-101], so the board stage must be non-inverting:
-// TXU0101 + 200R per owner decision c1da3e7. NOT YET IN THE NETLIST at be152bb (ISSUES.md I2).
+// TXU0101 + 200R per owner decision c1da3e7. NOT YET IN THE NETLIST at be152bb (issue #50).
 // [BF src/main/io/ledstrip.c:207-208]
 // ---------------------------------------------------------------------------
 #define LED_STRIP_PIN        PA8          // /RP2354A/LED_STRIP_L | U2.12 | (Q2 today, TXU0101 planned) -> LED_STRIP
@@ -231,7 +231,7 @@
 // Block below mirrors the upstream FB-OSD reference [CFG configs/RASP/RASPBERRY_PI_UAVFC/config.h:176-248];
 // ENABLE_FB_OSD / OSD_FB_PICO_FLASH_FONT are read by [BF src/platform/PICO/osd/fb_osd_pico.c:28,38,61].
 // The flash font needs FONT_LENGTH = 16K in pico_flash_mem.ld (this folder).
-// U11 TLV7031 adds about 3 us of sync delay, which shifts the canvas about 22 px right (ISSUES.md I4).
+// U11 TLV7031 adds about 3 us of sync delay, which shifts the canvas about 22 px right (CONSTRAINTS.md I4).
 // Default display device: MSP (because MSP_DISPLAYPORT_UART is set, [BF src/main/osd/osd.c:126-131]).
 // For an analogue VTX: set osd_displayport_device = FBOSD.
 // ---------------------------------------------------------------------------
