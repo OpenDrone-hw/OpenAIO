@@ -141,10 +141,6 @@ Upstream: [Betaflight](https://github.com/betaflight/betaflight), [AM32](https:/
 | Design rules | `hardware/OpenAIO.kicad_dru`, canonical block plus the HDI 1+6+1 via rules, the U9 land pattern (0.076), the USB1 peg to R4 exception and a `Core layout` clearance rule that matches no rule area on the board |
 | Board setup | 8 layers, 0.09 mm clearance and track, via 0.33 on 0.15 drill, microvia 0.25 on 0.10 |
 
-## Parts and datasheets
-
-- **Proven shared parts:** filter the `Boards` column of `hardware/KiCad-Library/PARTS-USED.md` for `OpenAIO` to get this repository's proven shared-part view.
-
 ## Environment
 
 ```sh
@@ -164,12 +160,6 @@ docstring; read it before running, with `KPY` and KiCad closed.
 ## Rules
 
 The [OpenDrone board rules](https://github.com/OpenDrone-hw/.github/blob/main/CONTRIBUTING.md#board-rules) apply. Only what differs for this board is listed here.
-
-## Revisions
-
-| Rev | Date | Change |
-|---|---|---|
-| unreleased | 2026-10-16 | One routed 8-layer HDI board, no release tag yet. ERC and DRC state in research/ROUTING.md. |
 
 ## By task
 

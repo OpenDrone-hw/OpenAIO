@@ -51,20 +51,12 @@ Technical write-up, part list and layout constraints: [AGENTS.md](AGENTS.md). Pi
 - [OpenFC Lite 20x20](https://github.com/OpenDrone-hw/OpenFC-Lite-Mini): the RP2354A flight controller
 - [OpenESC-20x20](https://github.com/OpenDrone-hw/OpenESC-20x20): the AM32 4-in-1 power stage
 - [OpenRX Lite](https://github.com/OpenDrone-hw/OpenRX-Lite): the ELRS receiver
-- [Current sensing](research/shunt/MARKET_AND_LITERATURE.md): shunt against copper sensing, market and literature
+- [Current sensing](research/shunt/MARKET_AND_LITERATURE.md): why a discrete shunt and not PCB copper
 
 Notes: [input range](research/INPUT_RANGE.md), [pin constraints](research/IO-CONSTRAINTS.md),
 [board data and copper model](research/ROUTING.md).
 
-## Design questions
-
-- Thermal: four power stages next to an MCU and a radio on 25.5 mm square, with no airflow guarantee. What is the
-  continuous current budget on 1 oz copper? The copper loss model in [research/ROUTING.md](research/ROUTING.md) is the
-  only number so far.
-- RF isolation: a 2.4 GHz receiver next to four switching power stages: ground plane and antenna placement are
-  untested.
-- Open board issues: the LED strip stage inverts, the ESC MCUs run from USB without gate drive power, and SBUS on
-  SH-6 shares a net with the ELRS TX: [issue #51](https://github.com/OpenDrone-hw/OpenAIO/issues/51).
+Open questions and problems: [GitHub issues](https://github.com/OpenDrone-hw/OpenAIO/issues).
 
 ## In the line
 
