@@ -125,24 +125,3 @@ the routed copper, not a measured or rated current of the board.
 runs from the battery pad down to the shunt at (61, 54) and back up to the far ESCs, mostly on L4. The shunt
 position, not plane count, sets this loss. Peak via current: 8.5 A per 0.15 mm via at the shunt (/CSA+ and +BATT
 clusters).
-
-## Check state
-
-`kicad-cli pcb drc --schematic-parity --refill-zones` on 2026-10-16:
-
-| Item | Count |
-|---|---|
-| Errors | 0 |
-| Unconnected | 2 (GND zone fragments) |
-| Warnings | 21: items_not_allowed 4, connection_width 3, lib_footprint_mismatch 6, solder_mask_bridge 4, copper_sliver 4 |
-| Schematic parity | 19 net_conflict (pads missing in the footprint for pins U2.24, USB1.A8, USB1.B8, U6.2, Card1.1, Card1.8, ESC MCU and driver NC pins, U22.4, U22.20) |
-
-`kicad-cli sch erc`: 31 errors (power_pin_not_driven 9, pin_not_driven 16, bus_to_net_conflict 3,
-hier_label_mismatch 1 on the `CURR` sheet pin, pin_not_connected 1 on TP10, pin_to_pin 1: U22 VDD_SPI against U7 OUT).
-
-Open items on the board:
-
-- The solder mask bridges: R12.2 to R72.1 and R11.2 (I2C0 pull-ups), C44.2 to R83.1, USB1 locating peg to R4.2
-  (accepted by a DRU rule at 0.08 mm).
-- The four blind vias above violate the HDI rule set.
-- The power-path model assumes 1 oz on all inner layers; confirm the inner copper weight with the fab.
