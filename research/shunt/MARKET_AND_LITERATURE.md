@@ -13,7 +13,7 @@ it with a Kelvin-sensed PCB copper section.
 - Stock Betaflight (`ibata_scale`, `ibata_offset`) and AM32
   (`MILLIVOLT_PER_AMP`, `CURRENT_OFFSET`) are linear with no temperature term,
   so compensation would have to be analog (NTC network or a dedicated IC).
-- Copper thickness varies by tens of percent between fab lots (IPC-4562 sets a
+- Copper thickness varies by tens of percent between fab lots (IPC-6012 sets a
   minimum only), so copper sensing needs per-board calibration that does not
   carry across orders. The best published compensated results are about 1-4%:
   [TI SBOA533A](https://ti.com/lit/pdf/sboa533),
