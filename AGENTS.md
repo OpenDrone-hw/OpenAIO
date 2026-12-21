@@ -158,10 +158,19 @@ kicad-cli pcb drc --schematic-parity --refill-zones hardware/OpenAIO.kicad_pcb
 kicad-cli sch export netlist --format kicadsexpr -o /tmp/OpenAIO.net hardware/OpenAIO.kicad_sch
 ```
 
-Board scripts in `hardware/tools/`: via passes (`via_*.py`, `hdi_via_pass.py`),
-copper models (`power_paths_v2.py`, `loop_resistance.py`), routing helpers
-(`fr_*.py`, `cleanup.py`) and library localisers. Each carries its usage in its
-docstring; read it before running, with `KPY` and KiCad closed.
+Board scripts in `hardware/tools/`: via passes (`via_*.py`), copper models
+(`power_paths_v2.py`, `loop_resistance.py`), routing helpers (`fr_*.py`,
+`cleanup.py`) and library localisers. The HDI 1+6+1 board passes
+(`hdi_via_pass.py`, `gnd_stitch.py`, `pad_vias.py`, `track_widen.py`,
+`track_to_pour.py`, `inner_router.py`, `via_declutter.py`, `via_relocate.py`)
+and `sync_pcb.py` / `sch_build.py` are in the `kicad/` folder of
+[OpenDrone-Tools](https://github.com/OpenDrone-hw/OpenDrone-Tools):
+`$KPY <OpenDrone-Tools>/kicad/<script>.py hardware/OpenAIO.kicad_pcb [options]`.
+`via_types.py` imports `hdi_via_pass` from there through
+`hardware/tools/opendrone_tools.py` (`$OPENDRONE_TOOLS`, else `../../tools`
+from the repository root, as in the OpenDrone workspace). Each script carries
+its usage in its docstring (`--help`); read it before running, with `KPY` and
+KiCad closed.
 
 ## Rules
 
