@@ -16,6 +16,7 @@ GND: a microvia into the nearest plane (L2 or L7), no buried via under it.
 Microvia 0.25 / 0.10, or the routed land where 0.25 would lose a pad or track end. Buried: the via's land, drill min(land - 0.18, 0.25), at least 0.15 (ring 0.09)."""
 import os,sys,collections
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import opendrone_tools  # noqa: F401  (puts OpenDrone-Tools kicad/ on sys.path)
 import hdi_via_pass as H
 P=H.pcbnew
 b=P.LoadBoard(sys.argv[1]); MM=P.FromMM
