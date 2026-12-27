@@ -153,8 +153,7 @@ kicad-cli sch export netlist --format kicadsexpr -o /tmp/OpenAIO.net hardware/Op
 ```
 
 Board scripts in `hardware/tools/`: via passes (`via_*.py`), copper models
-(`power_paths_v2.py`, `loop_resistance.py`), routing helpers (`fr_*.py`,
-`cleanup.py`) and library localisers. The HDI 1+6+1 board passes
+(`power_paths_v2.py`, `loop_resistance.py`) and `cleanup.py`. The HDI 1+6+1 board passes
 (`hdi_via_pass.py`, `gnd_stitch.py`, `pad_vias.py`, `track_widen.py`,
 `track_to_pour.py`, `inner_router.py`, `via_declutter.py`, `via_relocate.py`)
 and `sync_pcb.py` / `sch_build.py` are in the `kicad/` folder of
