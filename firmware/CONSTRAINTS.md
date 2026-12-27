@@ -2,8 +2,8 @@
 
 Facts to know when building or flashing firmware. Problems to fix are [GitHub issues](https://github.com/OpenDrone-hw/OpenAIO/issues).
 
-Netlist facts are from `kicad-cli sch export netlist` of `hardware/OpenAIO.kicad_sch` (2026-10-16). Firmware facts cite
-upstream sources by file and line; those citations were not re-checked on 2026-10-16.
+Netlist facts are from `kicad-cli sch export netlist` of `hardware/OpenAIO.kicad_sch`. Firmware facts cite upstream
+sources by file and line.
 
 Upstream sources:
 - **[BF]** betaflight/betaflight master `4dea42a9`.
