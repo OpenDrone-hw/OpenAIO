@@ -16,11 +16,11 @@ OpenRX-Lite.
 
 Flight controller, ESC and receiver are usually three boards joined by connectors and wiring. On a small quad the
 stack costs weight and height, and the connectors are where builds fail. OpenAIO puts all three on one board and keeps
-the firmware stock. The market research linked under Prior art covers competing AIOs.
+the firmware stock.
 
 ## Specifications
 
-From the design files. Not manufactured yet.
+From the design files.
 
 | | |
 |---|---|
@@ -39,22 +39,9 @@ From the design files. Not manufactured yet.
 Technical write-up, part list and layout constraints: [AGENTS.md](AGENTS.md). Pinout and firmware:
 [firmware/](firmware/README.md).
 
-## Constraints
-
-- 25.5 x 25.5 mm mounting, the whoop and toothpick standard.
-- Runs stock firmware: Betaflight on the FC, AM32 per ESC channel, ExpressLRS on the receiver. No forks.
-- Parts come from the shared library first; assembly from LCSC parts, extended parts kept to a minimum.
-- 8-layer HDI 1+6+1 with filled microvias; fabrication limits are in [research/ROUTING.md](research/ROUTING.md).
-
-## Prior art
-
-- [OpenFC Lite 20x20](https://github.com/OpenDrone-hw/OpenFC-Lite-Mini): the RP2354A flight controller
-- [OpenESC-20x20](https://github.com/OpenDrone-hw/OpenESC-20x20): the AM32 4-in-1 power stage
-- [OpenRX Lite](https://github.com/OpenDrone-hw/OpenRX-Lite): the ELRS receiver
-- [Current sensing](research/shunt/MARKET_AND_LITERATURE.md): why a discrete shunt and not PCB copper
-
 Notes: [input range](research/INPUT_RANGE.md), [pin constraints](research/IO-CONSTRAINTS.md),
-[board data and copper model](research/ROUTING.md).
+[board data and copper model](research/ROUTING.md),
+[current sensing](research/shunt/MARKET_AND_LITERATURE.md): why a discrete shunt and not PCB copper.
 
 Open questions and problems: [GitHub issues](https://github.com/OpenDrone-hw/OpenAIO/issues).
 
@@ -65,11 +52,7 @@ What pairs with what, and what is available:
 
 ## Contributing
 
-KiCad files cannot be merged, so say what you intend to change before you do,
-on [Discord](https://discord.gg/v3sWmTcx3R). How everything works:
-[CONTRIBUTING.md](CONTRIBUTING.md).
-
-A repository holds design files only. Sourcing (suppliers, prices, quotes, RFQs, contacts) is handled by Incutec and never lives in OpenDrone repositories.
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
