@@ -134,7 +134,7 @@ Derived pin sets (what Betaflight can actually use, section 2):
 | ADC VBAT, CURR | 2 | two of {26,27,28,29} |
 | MOTOR1-4, LED_STRIP, BEEPER, LED0, GYRO INT, 3 CS | 11 | free |
 | SWD / USB / QSPI / RUN | dedicated pins, not GPIO | n/a |
-| Total GPIO used today | 30 of 30 (GPIO27 is `ELRS_EN`) | |
+| Total GPIO used | 30 of 30 (GPIO27 is `ELRS_EN`) | |
 
 Conflict traps for a global search: (a) SPI0 and I2C0/UART share pins by position, a GPIO has exactly one funcsel; (b) UART0 and SPI0 positions overlap physically (GPIO0-3 both), so choose instances then positions; (c) ADC pins 26-29 are also SPI1/UART1/UART0/I2C pins, so using 2 for ADC removes 2 UART/SPI1 options.
 
@@ -145,16 +145,16 @@ Source: `hardware/KiCad-Library/datasheet/ESP32-C3FH4.pdf` v1.9, sec 2 pin table
 | Pins | Status |
 |---|---|
 | GPIO2, GPIO8, GPIO9 | Strapping. GPIO9 low at reset = download boot (needs GPIO2=1, GPIO8=1). GPIO8 also gates ROM log. Keep GPIO2 and GPIO8 high at reset (R111/R112 pull-ups do this), GPIO9 high unless forcing download. Usable as outputs after boot, so RST (GPIO2), RGB LED (GPIO8) and BOOT button (GPIO9) work as in the stock layout. Do not hang a device that pulls these low at reset. |
-| GPIO18, GPIO19 | USB D-/D+ (USB-Serial-JTAG), default function at reset. Usable as GPIO only after reconfiguration. Currently NC. |
+| GPIO18, GPIO19 | USB D-/D+ (USB-Serial-JTAG), default function at reset. Usable as GPIO only after reconfiguration. NC. |
 | GPIO11-17 (pins 18-24) | In-package flash on the FH4 (VDD_SPI, SPIHD/WP/CS0/CLK/D/Q). Never use. |
-| GPIO4-7 (MTMS, MTDI, MTCK, MTDO) | JTAG function; normal GPIO unless eFuse JTAG pads are enabled (EFUSE_DIS_PAD_JTAG default 0 = JTAG on pads only if you use it). Safe in practice and used for SX1281 SPI today. |
+| GPIO4-7 (MTMS, MTDI, MTCK, MTDO) | JTAG function; normal GPIO unless eFuse JTAG pads are enabled (EFUSE_DIS_PAD_JTAG default 0 = JTAG on pads only if you use it). Safe in practice and used for SX1281 SPI. |
 | GPIO20, GPIO21 | U0RXD/U0TXD. ROM UART download mode listens ONLY here. Keep serial_rx/serial_tx on 20/21 if UART flashing from the FC/pads must work (C3 arrives blank). |
-| GPIO0, GPIO1 | XTAL_32K pins, normal GPIO with no 32k crystal (DIO1 is on GPIO1 today). |
-| Free GPIO today | GPIO0, GPIO10 (tied to GND by board) |
+| GPIO0, GPIO1 | XTAL_32K pins, normal GPIO with no 32k crystal (DIO1 is on GPIO1). |
+| Free GPIO | GPIO0, GPIO10 (tied to GND by board) |
 
 Arbitrary pins in ELRS: YES for everything the stock `Generic C3 2400.json` defines. Hardware layout JSON keys (`src/lib/OPTIONS/hardware.cpp:22-82`): `serial_rx/tx`, `radio_busy/dio1/miso/mosi/nss/rst/sck`, `radio_dcdc`, `led_rgb`, `led_rgb_isgrb`, `button`. SPI is initialised via `SPIEx.begin(GPIO_PIN_SCK, GPIO_PIN_MISO, GPIO_PIN_MOSI, GPIO_PIN_NSS)` (`src/lib/SX1280Driver/SX1280_hal.cpp:67`, GPIO matrix, "ss can be any GPIO"). Shipped layout: `src/hardware/RX/Generic C3 2400.json` (serial 20/21, busy 3, dio1 1, miso 5, mosi 4, nss 7, rst 2, sck 6, led 8, button 9; identical to the board netlist per PINOUT.md).
 
-Safe for SX1281 on C3: SCK/MOSI/MISO/NSS any of {0,1,3,4,5,6,7,10}; BUSY any input (3 fine); DIO1 needs a GPIO with interrupt (any, 1 is fine); RST any, but if you move it avoid levels that fight GPIO2 pull-up. Do not put the radio on GPIO2/8/9 except RST/LED/button with pulls as today, never on 11-17, avoid 18/19. UART to FC: keep GPIO20/21. Caveat: the layout is ESP-side only; changes require a custom hardware JSON (Configurator custom layout or web UI), not the stock key `c3-plain`, and ELRS `targets.json` fixed target will no longer match. The ESP32 pins are not on the RP2354A side, so for the FC pin remap only the RP side of UART1_TX/RX (GPIO6/7 today) matters.
+Safe for SX1281 on C3: SCK/MOSI/MISO/NSS any of {0,1,3,4,5,6,7,10}; BUSY any input (3 fine); DIO1 needs a GPIO with interrupt (any, 1 is fine); RST any, but if you move it avoid levels that fight GPIO2 pull-up. Do not put the radio on GPIO2/8/9 except RST/LED/button with pulls as wired, never on 11-17, avoid 18/19. UART to FC: keep GPIO20/21. Caveat: the layout is ESP-side only; changes require a custom hardware JSON (Configurator custom layout or web UI), not the stock key `c3-plain`, and ELRS `targets.json` fixed target will no longer match. The ESP32 pins are not on the RP2354A side, so for the FC pin remap only the RP side of UART1_TX/RX (GPIO6/7) matters.
 
 ## 4. AM32 ESC MCUs (AT32F421G8U7 x4: U13/U15/U17/U19)
 
