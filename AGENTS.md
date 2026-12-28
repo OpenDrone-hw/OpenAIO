@@ -70,9 +70,6 @@ battery pad U24.1 (+) / U24.2 (-)
 | SH-6 | U12 | SM06B-SRSS-TB(LF)(SN) | C160405 | |
 | Buzzer and LED strip drivers | Q1, Q2 | AP1606 | C2849580 | Q2 inverts the LED strip (issue #50) |
 
-Fields missing in the schematic: LCSC for U22, FL1, JP1, D9, L4, R115; value and LCSC for C90 to C106 (the `+BATT`
-ceramics, 0805 and 1206).
-
 ## Connectors and I/O
 
 | Connector | Ref | Part | Function |
@@ -120,7 +117,7 @@ The RP2354A has no SWD pads (U2 SWCLK and SWDIO are unconnected); USB and BOOTSE
   (AE2) forbids zone fills on all copper layers. The ELRS path is U21.22, FL1, JP1.
 - **USB**: class USB, 0.13 track, 0.12 clearance, 0.13 wide differential pair with 0.15 gap, R8 and R9 30R at U2.
 - **Analog**: class Analog (0.12) for `CURR`, `ADC_VBAT`, `/ESC?/FB*`, video, crystal nets.
-- **Clearances**: 0.09 mm line standard, copper to edge 0.20 mm.
+- **Clearances**: 0.09 mm, copper to edge 0.20 mm.
 - **Locating pegs** of USB1 are NPTH; the DRU accepts 0.08 mm to R4.2.
 
 ## Firmware
@@ -137,9 +134,8 @@ Upstream: [Betaflight](https://github.com/betaflight/betaflight), [AM32](https:/
 | Maintainer | OpenDrone-hw |
 | KiCad project | `hardware/OpenAIO.kicad_pro` |
 | Root schematic | `hardware/OpenAIO.kicad_sch`, sub-sheets `fc_power`, `fc_rp2350a`, `fc_imu`, `fc_osd`, `fc_blackbox`, `fc_pads`, `esc_channel` (x4), `rx_esp32c3_sx1281` |
-| Board | `hardware/OpenAIO.kicad_pcb`, 8 layers, HDI 1+6+1, 0.997 mm, 1 oz on all layers, ENIG (stackup in research/ROUTING.md) |
-| Design rules | `hardware/OpenAIO.kicad_dru`, canonical block plus the HDI 1+6+1 via rules, the U9 land pattern (0.076), the USB1 peg to R4 exception and a `Core layout` clearance rule that matches no rule area on the board |
-| Board setup | 8 layers, 0.09 mm clearance and track, via 0.33 on 0.15 drill, microvia 0.25 on 0.10 |
+| Board | `hardware/OpenAIO.kicad_pcb` |
+| Design rules | `hardware/OpenAIO.kicad_dru`, the template rules plus the HDI 1+6+1 via rules, the U9 land pattern (0.076), the USB1 peg to R4 exception and a `Core layout` clearance rule that matches no rule area on the board |
 
 ## Environment
 
@@ -152,15 +148,8 @@ kicad-cli pcb drc --schematic-parity --refill-zones hardware/OpenAIO.kicad_pcb
 kicad-cli sch export netlist --format kicadsexpr -o /tmp/OpenAIO.net hardware/OpenAIO.kicad_sch
 ```
 
-Board scripts in `hardware/tools/`: via passes (`via_*.py`, `hdi_via_pass.py`),
-copper models (`power_paths_v2.py`, `loop_resistance.py`), routing helpers
-(`fr_*.py`, `cleanup.py`) and library localisers. Each carries its usage in its
-docstring; read it before running, with `KPY` and KiCad closed.
+Board scripts are in `hardware/tools/`; each has its usage at the top. Close KiCad first.
 
 ## Rules
 
 The [OpenDrone board rules](https://github.com/OpenDrone-hw/.github/blob/main/CONTRIBUTING.md#board-rules) apply. Only what differs for this board is listed here.
-
-## By task
-
-- Render the board for the README: `$KPY <hardware-tooling>/hardware/kicad/render_board.py hardware/OpenAIO.kicad_pcb --outdir images`, KiCad closed.
